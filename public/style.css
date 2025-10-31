@@ -1,0 +1,410 @@
+* {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+ body {
+     background-color: #f5f5f5;
+    /*background-image: url(assets/ver.jpg);
+    */
+     color: #333;
+     overflow: auto;
+    /*overflow: hidden;
+    /* Mencegah scroll */
+    /*height: 100vh;
+    */
+}
+ .container {
+    /*max-width: 1200px;
+    */
+     max-width :100%;
+     margin: 0 auto;
+     padding: 20px;
+    /*height: calc(100vh - 40px);
+    */
+     display: flex;
+     flex-direction: column;
+}
+/* HEADER STYLING */
+ header {
+     text-align: center;
+     margin-bottom: 30px;
+     padding: 30px 20px;
+     background: linear-gradient(135deg, #1a2a3a 0%, #2c3e50 100%);
+     color: white;
+     border-radius: 12px;
+     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+     position: relative;
+     overflow: hidden;
+}
+ header::before {
+     content: '';
+     position: absolute;
+     top: 0;
+     left: 0;
+     right: 0;
+     height: 4px;
+     background: linear-gradient(90deg, #d4af37, #ffd700, #d4af37);
+     background-size: 200% 100%;
+     animation: shimmer 3s ease-in-out infinite;
+}
+ header img {
+     max-width: 180px;
+     height: auto;
+     margin-bottom: 15px;
+     filter: brightness(0) invert(1);
+     transition: transform 0.3s ease, filter 0.3s ease;
+}
+ header img:hover {
+     transform: scale(1.05);
+     filter: brightness(0) invert(0.9) sepia(1) hue-rotate(5deg) saturate(5);
+}
+ header h1 {
+     font-size: 2.8rem;
+     margin-bottom: 8px;
+     font-weight: 700;
+     letter-spacing: 1px;
+     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+     background: linear-gradient(45deg, #ffffff, #f8f9fa, #e9ecef);
+     -webkit-background-clip: text;
+     -webkit-text-fill-color: transparent;
+     background-clip: text;
+     position: relative;
+}
+ header h1::after {
+     content: '';
+     position: absolute;
+     bottom: -8px;
+     left: 50%;
+     transform: translateX(-50%);
+     width: 100px;
+     height: 3px;
+     background: linear-gradient(90deg, transparent, #d4af37, transparent);
+     border-radius: 2px;
+}
+ .subtitle {
+     font-size: 1.3rem;
+     opacity: 0.9;
+     font-weight: 300;
+     letter-spacing: 0.5px;
+     margin-top: 10px;
+     color: #e0e0e0;
+     font-style: italic;
+     position: relative;
+     display: inline-block;
+     padding: 0 20px;
+}
+ .subtitle::before, .subtitle::after {
+     content: '✦';
+     position: absolute;
+     top: 50%;
+     transform: translateY(-50%);
+     color: #d4af37;
+     font-size: 0.8rem;
+}
+ .subtitle::before {
+     left: 0;
+}
+ .subtitle::after {
+     right: 0;
+}
+/* Tombol Login Admin */
+ .admin-login-btn {
+     position: absolute;
+     top: 0;
+     right: 20px;
+     z-index: 1000;
+     opacity: 0;
+}
+ .admin-login-btn:hover{
+     opacity: 1;
+}
+ #adminLogin {
+     background: linear-gradient(135deg, #3498db, #2980b9);
+     color: white;
+     border: none;
+     padding: 12px 24px;
+     border-radius: 25px;
+     font-weight: 600;
+     cursor: pointer;
+     transition: all 0.3s ease;
+     box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+}
+ #adminLogin:hover {
+     transform: translateY(-2px);
+     box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+     background: linear-gradient(135deg, #2980b9, #21618c);
+}
+/* Loading Indicator */
+ .loading {
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     justify-content: center;
+     padding: 40px;
+     color: #666;
+}
+ .spinner {
+     width: 40px;
+     height: 40px;
+     border: 4px solid #f3f3f3;
+     border-top: 4px solid #3498db;
+     border-radius: 50%;
+     animation: spin 1s linear infinite;
+     margin-bottom: 15px;
+}
+/*@keyframes spin {
+     0% {
+         transform: rotate(0deg);
+    }
+     100% {
+         transform: rotate(360deg);
+    }
+}
+*/
+/* Grid Ballroom */
+ .ballrooms-grid {
+     display: grid;
+     grid-template-columns: repeat(3, 1fr);
+     gap: 20px;
+     flex: 1;
+     overflow-y: auto;
+    /* Hanya grid yang bisa scroll */
+     padding: 10px;
+     margin-bottom: 20px;
+}
+ .ballroom-card {
+     background-color: white;
+     border-radius: 12px;
+     overflow: hidden;
+     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+     transition: all 0.3s ease;
+     cursor: pointer;
+     position: relative;
+}
+ .ballroom-card:hover {
+     transform: translateY(-8px);
+     box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+ .ballroom-image {
+     height: 200px;
+     background-size: cover;
+     background-position: top center;
+     background-color: #e0e0e0;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     color: #666;
+     font-weight: bold;
+     position: relative;
+}
+ .ballroom-image::after {
+     content: '';
+     position: absolute;
+     bottom: 0;
+     left: 0;
+     right: 0;
+     height: 60px;
+     background: linear-gradient(transparent, rgba(0,0,0,0.1));
+}
+ .ballroom-info {
+     padding: 20px;
+}
+ .ballroom-title {
+     font-size: 1.4rem;
+     margin-bottom: 10px;
+     color: #2c3e50;
+     font-weight: 600;
+}
+ .ballroom-theme {
+     font-size: 1rem;
+     color: #7f8c8d;
+     margin-bottom: 15px;
+     line-height: 1.4;
+}
+ .ballroom-status {
+     display: inline-block;
+     padding: 6px 15px;
+     border-radius: 20px;
+     font-size: 0.85rem;
+     font-weight: 600;
+}
+ .status-available {
+     background-color: #e8f5e9;
+     color: #2e7d32;
+     border: 1px solid #c8e6c9;
+}
+ .status-occupied {
+     background-color: #ffebee;
+     color: #c62828;
+     border: 1px solid #ffcdd2;
+}
+/* Detail Ballroom */
+ .ballroom-detail {
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     background-color: rgba(0, 0, 0, 0.9);
+     display: none;
+     align-items: center;
+     justify-content: center;
+     z-index: 2000;
+     padding: 20px;
+}
+ .detail-content {
+     width: 90%;
+     height: 90%;
+     max-width: 1600px;
+     max-height: 900px;
+     background-color: #ffffff;
+     border-radius: 16px;
+     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+     overflow: hidden;
+     position: relative;
+    /* Penting untuk posisi tombol close */
+    /* Hapus display: flex;
+     di sini karena sudah dipindah ke .ballroom-information */
+     padding: 0;
+}
+/* --- BALLROOM INFORMATION (KUNCI: Layout 2 Kolom) --- */
+ .ballroom-information {
+     width: 100%;
+     height: 100%;
+    /* Mengatur tata letak DUA KOLOM (Foto Kiri, Info Kanan) */
+     display: flex;
+     flex-direction: row;
+     justify-content: flex-start;
+     align-items: stretch;
+}
+/* --- DETAIL IMAGE (Kolom Kiri) --- */
+ .detail-image {
+     width: 60%;
+    /* Ambil 40% lebar */
+     height: 100%;
+    /* Tinggi penuh */
+     background-size: cover;
+     background-position: center center;
+     background-color: #333;
+     position: relative;
+    /* Properti flex lainnya (jika ada) */
+     display: flex;
+     flex-direction: row;
+}
+/* --- DETAIL INFO (Kolom Kanan) --- */
+ .detail-info {
+     width: 40%;
+    /* Ambil 60% lebar */
+     padding: 50px;
+     overflow-y: auto;
+     color: #333;
+    /* KUNCI: Membuat elemen di dalam detail-info BERBARIS KE BAWAH */
+     display: flex;
+     flex-direction: column;
+     gap: 15px;
+    /* Tambahkan sedikit jarak antar elemen detail */
+}
+/* --- TOMBOL TUTUP --- */
+ .close-btn {
+    /* Gaya tombol Anda, posisinya ABSOLUTE relatif terhadap .detail-content */
+     position: absolute;
+     top: 20px;
+     right: 20px;
+     background: #e74c3c;
+     border: none;
+     color: white;
+     cursor: pointer;
+     z-index: 2001;
+    /* Harus di atas semua konten modal */
+     transition: all 0.3s;
+     padding: 10px 20px;
+     border-radius: 8px;
+     font-size: 1rem;
+     font-weight: 600;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     gap: 8px;
+}
+ .close-btn:hover {
+     background: #c0392b;
+     transform: translateY(-2px);
+     box-shadow: 0 6px 15px rgba(231, 76, 60, 0.3);
+}
+ .close-btn::before {
+     content: "✕";
+     font-size: 1.1rem;
+}
+ .detail-title {
+     font-size: 2.2rem;
+     margin-bottom: 12px;
+     color: #2c3e50;
+     font-weight: 700;
+}
+ .detail-theme {
+     font-size: 1.3rem;
+     color: #3498db;
+     margin-bottom: 20px;
+     font-weight: 500;
+}
+ .detail-description {
+     line-height: 1.7;
+     margin-bottom: 25px;
+     color: #555;
+     font-size: 1.05rem;
+}
+ .detail-meta {
+     display: flex;
+     flex-wrap: wrap;
+     gap: 20px;
+     margin-bottom: 25px;
+     padding: 20px;
+     background: #f8f9fa;
+     border-radius: 10px;
+}
+ .meta-item {
+     display: flex;
+     align-items: center;
+     gap: 10px;
+     font-size: 1rem;
+     color: #2c3e50;
+}
+ .meta-icon {
+     font-size: 1.3rem;
+     color: #3498db;
+}
+/* Styling Dasar Tabel Admin */
+ .table-container {
+     overflow-x: auto;
+     margin-top: 30px;
+}
+ #ballroomTable {
+     width: 100%;
+     border-collapse: collapse;
+     background-color: white;
+     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+ #ballroomTable th, #ballroomTable td {
+     padding: 12px 15px;
+     text-align: left;
+     border-bottom: 1px solid #ddd;
+}
+ #ballroomTable th {
+     background-color: #3498db;
+     color: white;
+     font-weight: 600;
+}
+ #ballroomTable tbody tr:hover {
+     background-color: #f1f1f1;
+}
+/* Styling Tombol Aksi */
+ #ballroomTable td button {
+     padding: 6px 10px;
+     margin-right: 5px;
+     border: none;
+     border-radius: 5px;
+     cursor: pointer;
+     font-size: 0.9rem;
+}

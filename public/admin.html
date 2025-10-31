@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Admin - The Tavia Ballroom</title>
+    <link rel="stylesheet" href="style.css"> 
+
+    <style>
+        /* Styling dasar untuk tabel CRUD */
+        #ballroomTable {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        #ballroomTable th, #ballroomTable td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        /* Tambahkan style untuk form edit agar terlihat bagus */
+        #editFormContainer {
+            margin-top: 40px;
+            padding: 20px;
+            border: 1px solid #3498db;
+            border-radius: 8px;
+            background-color: #ecf0f1;
+        }
+        #editBallroomForm input[type="text"], #editBallroomForm textarea, #editBallroomForm select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 style="margin-bottom: 20px; color: #2c3e50;">Manajemen Ballroom (Admin View)</h2>
+
+        <div class="table-container">
+            <p id="loadingMessage" style="text-align: center; display: none;">Memuat data...</p>
+            
+            <table id="ballroomTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Theme</th>
+                        <th>Status</th>
+                        <th>Publish</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="ballroomTableBody"> 
+                    <tr><td colspan="6">Memuat data...</td></tr> 
+                </tbody>
+            </table>
+        </div>
+
+        <div id="editFormContainer" style="display:none;">
+            <h3 style="margin-top: 30px; color: #3498db;">Edit Data Ballroom</h3>
+            <form id="editBallroomForm" style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <input type="hidden" id="editBallroomId" name="_id">
+                
+                <label for="editTitle">Title:</label>
+                <input type="text" id="editTitle" name="title" required><br>
+                
+                <label for="editTheme">Theme:</label>
+                <input type="text" id="editTheme" name="theme"><br>
+
+                <label for="editDescription">Description:</label>
+                <textarea id="editDescription" name="description"></textarea><br>
+
+                <label for="editCapacity">Capacity:</label>
+                <input type="text" id="editCapacity" name="capacity"><br>
+                
+<label for="editImage">Pilih Media (Foto/Video/GIF):</label>
+<input type="file" id="editImage" name="imageFile" accept="image/*,video/mp4,image/gif" required><br>
+<img id="imagePreview" src="" alt="Pratinjau Gambar" style="max-width: 200px; max-height: 150px; margin-top: 10px; border-radius: 8px; display: none;">
+<br>
+
+                <label for="editDate">Date:</label>
+                <input type="text" id="editDate" name="date"><br>
+
+                <label for="editTime">Time:</label>
+                <input type="text" id="editTime" name="time"><br>
+                <label for="editStatus">Status:</label>
+                <select id="editStatus" name="status">
+                    <option value="available">Available</option>
+                    <option value="occupied">Occupied</option>
+                </select><br>
+                
+                <label for="editPublish">Publish:</label>
+                <select id="editPublish" name="publish">
+                    <option value="YES">YES</option>
+                    <option value="NO">NO</option>
+                </select><br><br>
+                
+                <button type="submit">Simpan Perubahan</button>
+                <button type="button" onclick="document.getElementById('editFormContainer').style.display='none'">Batalkan</button>
+                <p id="editFormMessage" style="margin-top: 10px;"></p>
+            </form>
+        </div>
+    </div>
+    
+    <script src="script.js"></script> 
+</body>
+</html>
